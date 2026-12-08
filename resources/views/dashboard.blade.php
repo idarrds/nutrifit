@@ -68,9 +68,29 @@
         </div>
         <b class="kcal">{{ Gizi::id($baris->sum('kalori')) }} kkal</b>
       </div>
-      <ul class="lines">
+            <ul class="lines">
         @forelse ($baris as $b)
-          <li><span>{{ $b->nama_item }}</span><span class="muted">{{ Gizi::id($b->kalori) }} kkal</span></li>
+          <li>
+            <span>{{ $b->nama_item }}</span>
+            <span class="muted">{{ Gizi::id($b->kalori) }} kkal</span>
+            <details class="edit">
+              <summary>Ubah</summary>
+              <div class="edit-body">
+                <form method="POST" action="{{ route('meals.item.update', $b->id) }}">
+                  @csrf
+                  @method('PATCH')
+                  <label class="muted" for="j{{ $b->id }}">Jumlah ({{ $b->satuan }})</label>
+                  <input id="j{{ $b->id }}" type="number" name="jumlah" step="0.25" min="0.25" max="50" value="{{ (float) $b->jumlah }}" required>
+                  <button class="btn btn-soft">Simpan</button>
+                </form>
+                <form method="POST" action="{{ route('meals.item.destroy', $b->id) }}" data-konfirmasi="Hapus {{ $b->nama_item }} dari catatan?">
+                  @csrf
+                  @method('DELETE')
+                  <button class="link">Hapus</button>
+                </form>
+              </div>
+            </details>
+          </li>
         @empty
           <li class="muted">Belum ada makanan di sini.</li>
         @endforelse
