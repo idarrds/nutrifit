@@ -1,7 +1,6 @@
 # Nutrifit
 
 Aplikasi jurnal kalori dan nutrisi harian untuk makanan Indonesia, lengkap dengan konsultasi coach gizi.
-Proyek tugas besar mata kuliah ____ (isi nama mata kuliah dan kampus).
 
 ## Fitur
 - Daftar, masuk, dan lupa kata sandi
